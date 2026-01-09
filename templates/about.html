@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About | SpamDetect</title>
+
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="main-header">
+  <div class="logo">🛡 SpamDetect</div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}" class="active">About</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="about-hero">
+  <h1>About Spam Detection System</h1>
+  <p>Protecting users from unwanted and harmful email messages</p>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<section class="about-content">
+
+  <div class="about-box">
+    <i class="fas fa-envelope-open-text"></i>
+    <h2>What is Email Spam?</h2>
+    <p>
+      Email spam refers to unwanted, irrelevant, or malicious messages sent in bulk.
+      These emails may contain advertisements, phishing links, or harmful content.
+    </p>
+  </div>
+
+  <div class="about-box">
+    <i class="fas fa-shield-halved"></i>
+    <h2>Spam Detection System</h2>
+    <p>
+      Our system uses machine learning and text analysis techniques
+      to classify emails as <b>Spam</b> or <b>Not Spam</b>.
+    </p>
+  </div>
+
+  <div class="about-box">
+    <i class="fas fa-gears"></i>
+    <h2>How It Works</h2>
+    <p>
+      The email text is preprocessed, converted into numerical features,
+      and passed through a trained model to predict spam probability.
+    </p>
+  </div>
+
+  <div class="about-box">
+    <i class="fas fa-user-shield"></i>
+    <h2>Why This Project?</h2>
+    <p>
+      This project improves email security, saves user time,
+      and helps prevent fraud and cyber threats.
+    </p>
+  </div>
+
+</section>
+
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+
+}
+
+/* ===== NAVBAR ===== */
+.main-header{
+  background:#1d767eff;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+
+.nav-links li{
+  margin-left:20px;
+}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+  padding:6px 12px;
+  border-radius:5px;
+}
+
+.nav-links a.active,
+.nav-links a:hover{
+    background-color:white;
+    color:#1c4e5ff3;
+    box-shadow:0 0 10px rgba(255,255,255,0.6);
+}
+
+/* ===== HERO ===== */
+.about-hero{
+  background:linear-gradient(to right,#0b6e75,#1ccfd8);
+  color:#fff;
+  text-align:center;
+  padding:60px 20px;
+}
+
+.about-hero h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+/* ===== CONTENT ===== */
+.about-content{
+  padding:60px 10%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.about-box{
+  background:#fff;
+  padding:30px;
+  text-align:center;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.about-box i{
+  font-size:35px;
+  color:#0b6e75;
+  margin-bottom:15px;
+}
+
+.about-box h2{
+  margin-bottom:10px;
+  color:#0b6e75;
+}
+
+.about-box p{
+  color:#444;
+  line-height:1.6;
+}
+
+
+/*footer*/
+
+.footer-bottom {
+margin-top:3%;
+  text-align: center;
+  background:  #1c4e53ff;
+  color: whitesmoke;
+  padding: 10px;
+  font-size: 15px;
+}
+</style>
+<!--footer-->
+    <footer>
+      <div class="footer-bottom">
+        © 2025 Spam Detection System | Nandani Prajapati email:
+        cs22.nandani.p@lcit.edu.in
+      </div>
+    </footer>
+
+</body>
+</html>

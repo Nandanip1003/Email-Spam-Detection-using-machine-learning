@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    
+  
+    <title>Predict Spam Message</title>
+   
+    <!-- ====style====-->
+    <style>
+    /* ===== RESET ===== */ 
+       *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    
+    
+      }
+
+    html, body {
+        height: 100%;
+        
+
+      }
+
+      /* ===== BODY LAYOUT ===== */
+      body {
+        display: flex;
+        flex-direction: column;
+        
+  
+      }
+
+
+      /* ===== HEADER ===== */
+
+      .main-header {
+        background: #1d767eff;
+        color: white;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .main-header nav a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-size: 15px;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      /*navbar style*/
+      .navbar {
+    
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    
+}
+
+/* 🔥 HOVER EFFECT */
+.nav-links li a:hover {
+    background-color: white;
+    color: #1c4e5ff3;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  
+}
+
+/* ===== Clear button ===== */
+
+.clear-btn {
+  position: fixed;
+  top: 100px;        /* header ke niche */
+  left: 30px;
+  padding: 8px 18px;
+  background: #e92517ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.clear-btn:hover {
+    background-color:honeydew;
+    color: #0a0a0aff;
+    box-shadow: 0 0 10px rgba(41, 41, 41, 0.6);
+  
+}
+/*===center style====*/
+      
+        .container {
+        max-width: 300px;
+        padding: 10px;
+        border: 2px solid #000000;
+        background-color:  #196f77ff;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(35, 33, 33, 0.1);
+        text-align: center;
+        margin: 90px auto;
+        
+      }
+
+      /* Form */
+      form {
+        text-align: center;
+      }
+
+      /* Textarea */
+      textarea {
+        width: 100%;
+        min-height: 45px;
+        padding: 20px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        resize: vertical;
+        box-sizing: border-box;
+      }
+
+      /* Button */
+      button {
+        padding: 15px 40px;
+        margin-top: 20px;
+        background-color: #03080cff;
+        color: white;
+         box-shadow: 0 0 2px rgba(255,255,255,0.6);
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: white;
+         color:  #1d767eff;
+      }
+
+      h1 {
+        margin-top: 10px;
+        color: #ffffff;
+      }
+
+      /*====footer style====*/
+
+    /* ===== FOOTER ===== */
+    
+.custom-footer {
+  background:  #1d767eff;
+  color: white;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 30px 20px;
+  flex-wrap: wrap;
+  bottom: 0;
+}
+
+.footer-section {
+  max-width: 150px;
+  text-align: center;
+}
+
+.footer-section h4 {
+  margin-bottom: 0px;
+}
+
+.footer-section p {
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+.footer-bottom {
+  text-align: center;
+  background:  #1c4e53ff;
+  padding: 10px;
+  font-size: 13px;
+}
+</style>
+     
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="main-header">
+      <div class="logo">🛡 SpamDetect</div>
+      <nav class="navbar">
+
+    <ul class="nav-links">
+        <li><a href="{{url_for('home')}}">Home</a></li>
+        <li><a href="{{url_for('about')}}" class="active">About</a></li>
+        <li><a href="{{url_for('contact')}}">Contact</a></li>
+    </ul>
+    
+</nav>
+    </header>
+
+    <button type="button"class="clear-btn" onclick="clearmessage()">Clear </button>
+
+<!-- ===== CENTER CONTENT ===== -->
+<div class="page-content">
+    <div class="container">
+      <form method="get" action="/predict">
+        <textarea
+          name="mail"
+          id="mailentry"
+          class="form-control"
+          cols="30"
+          rows="10"
+          placeholder="Enter your message" 
+        ></textarea>
+        <button onclick="checkSpam()">Check</button>
+  
+      </form>
+    
+      <h1 id="prediction">
+        {% if prediction %} Prediction: {{ prediction }} {% endif %}
+      </h1>
+    </div>
+
+    <!--====footer content====-->
+
+  <footer class="custom-footer">
+    <div class="footer-container">
+
+      <div class="footer-section">
+        <h4>🔒 Security</h4>
+        <p>Advanced ML algorithms ensure safe spam detection.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>🛡 Privacy</h4>
+        <p>Your messages are never stored or shared.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>🌍 Global Reach</h4>
+        <p>Works worldwide for SMS & Email spam detection.</p>
+      </div>
+
+    </div>
+
+    <script>
+function clearmessage() {
+  console.log("Clear button clicked");
+  const msg = document.getElementById("mailentry");
+  if(msg) msg.value = "";
+    
+}
+</script>
+
+    <div class="footer-bottom">
+      © 2025 Spam Detection System | Nandani Prajapati email: cs22.nandani.p@lcit.edu.in
+    </div>
+  </footer>
+  
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <title>Document</title>
+  </head>
+
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="main-header">
+      <div class="logo">🛡 SpamDetect</div>
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+    <div class="content page">
+      <div class="result-box">Prediction Result</div>
+      <div class="status {{ prediction }}">{{ prediction }}</div>
+
+      <div class="message-box">
+        Your message
+        <br />
+        <div class="message-text">{{ message }}</div>
+      </div>
+    </div>
+    <script>
+      function goBack() {
+        window.history.back();
+      }
+    </script>
+
+    <!--footer-->
+    <footer>
+      <div class="footer-bottom">
+        © 2025 Spam Detection System | Nandani Prajapati email:
+        cs22.nandani.p@lcit.edu.in
+      </div>
+    </footer>
+  </body>
+</html>
